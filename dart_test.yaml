@@ -1,0 +1,7 @@
+# Las pruebas de integracion usan el backend REAL y escriben datos en el: se omiten en un
+# `flutter test` normal. Ejecutarlas a proposito, idealmente contra un backend de pruebas
+# (ver backed-helper/README: `API_PORT=3100 docker compose -p helper-smoke up -d --build`):
+#   flutter test --tags integration --run-skipped --dart-define=API_URL=http://localhost:3100
+tags:
+  integration:
+    skip: "Usa el backend real; ejecutar con --tags integration --run-skipped"

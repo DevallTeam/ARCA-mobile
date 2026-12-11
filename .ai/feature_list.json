@@ -1,0 +1,65 @@
+{
+  "features": [
+    {
+      "id": 1,
+      "name": "bootstrap_harness",
+      "title": "Harness de ingenieria y esqueleto Clean Architecture",
+      "description": "Crea el harness (init.sh, scripts, docs, roles), el esqueleto de carpetas y el nucleo comun (router, dio, errores, widgets compartidos).",
+      "owner": "CLAUDE",
+      "complexity": "medium",
+      "exposes_public_http": false,
+      "security_sensitive": false,
+      "paths": [
+        "AGENTS.md",
+        "init.sh",
+        "scripts/",
+        ".ai/",
+        "config/",
+        "lib/app/",
+        "lib/core/",
+        "lib/shared/"
+      ],
+      "acceptance": [
+        "./init.sh termina en [OK] en un repositorio limpio",
+        "El selftest demuestra que el harness falla con dos features in_progress, owner en minusculas, feature sensible sin regression_tests e import prohibido entre capas",
+        "AGENTS.md permite a un recien llegado saber que leer, que esta prohibido y como cerrar una feature",
+        "Dependencias en su ultima version resuelta y lockfile sincronizado"
+      ],
+      "test_targets": [
+        "test/app_smoke_test.dart"
+      ],
+      "regression_tests": [],
+      "status": "done"
+    },
+    {
+      "id": 2,
+      "name": "forms_standard",
+      "title": "Estandar de formularios (Formz + Riverpod)",
+      "description": "Inputs Formz reutilizables en shared/forms, widgets AppTextField/AppPasswordField, docs forms.md y reglas del harness (formz fuera de domain/data, sin BuildContext en providers, sin globales mutables, sin Map success).",
+      "owner": "CLAUDE",
+      "complexity": "medium",
+      "exposes_public_http": false,
+      "security_sensitive": false,
+      "paths": [
+        "lib/shared/forms/",
+        "lib/shared/widgets/",
+        "scripts/",
+        ".ai/docs/forms.md"
+      ],
+      "acceptance": [
+        "Email, Password y RequiredText validan con enum de error y sin mensajes dentro del input",
+        "AppTextField y AppPasswordField muestran errorText y el toggle de visibilidad es estado local",
+        "check_architecture rechaza formz en domain/data; check_conventions rechaza BuildContext en providers, globales mutables y Map con 'success'",
+        "El selftest cubre cada regla nueva",
+        "forms.md documenta el estandar y C15 existe en CHECKPOINTS",
+        "./init.sh termina en [OK]"
+      ],
+      "test_targets": [
+        "test/shared/forms",
+        "test/shared/widgets"
+      ],
+      "regression_tests": [],
+      "status": "done"
+    }
+  ]
+}

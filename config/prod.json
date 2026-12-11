@@ -1,0 +1,5 @@
+{
+  "ENV": "prod",
+  "BASE_URL": "https://CAMBIAR-DOMINIO",
+  "API_KEY": "CAMBIAR-API-KEY"
+}

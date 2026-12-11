@@ -1,0 +1,5 @@
+{
+  "ENV": "dev",
+  "BASE_URL": "http://192.168.13.10:3000",
+  "API_KEY": "dev-api-key-change-me-0123456789"
+}
